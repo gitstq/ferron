@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ferron">
+  <title>Ferron</title>
+  <!-- favicon: the mark simplified for 16px. No bevel, heavier counters. -->
+  <rect width="64" height="64" rx="12" fill="#0b0b0d"/>
+  <polygon points="56,32 44,52 20,52 8,32 20,12 44,12" fill="#d2603a"/>
+  <g fill="#0b0b0d">
+    <rect x="24" y="19" width="8" height="26"/>
+    <rect x="24" y="19" width="19" height="8"/>
+    <rect x="24" y="32" width="15" height="8"/>
+  </g>
+</svg>

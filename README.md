@@ -1,14 +1,41 @@
-# Ferron
+<p align="center">
+  <img src="assets/logo.svg" width="104" height="104" alt="Ferron">
+</p>
 
-**A memory-safe, Windows-compatible system stack — written from scratch in Rust.**
+<h1 align="center">Ferron</h1>
 
-[![CI](https://github.com/gitstq/ferron/actions/workflows/ci.yml/badge.svg)](https://github.com/gitstq/ferron/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Specs](https://img.shields.io/badge/NT%20ABI%20specs-8-informational.svg)](crates/conformance/src/lib.rs)
+<p align="center"><strong>A memory-safe, Windows-compatible system stack — written from scratch in Rust.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/gitstq/ferron/actions/workflows/ci.yml"><img src="https://github.com/gitstq/ferron/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="crates/conformance/src/lib.rs"><img src="https://img.shields.io/badge/NT%20ABI%20specs-8-informational.svg" alt="NT ABI specs"></a>
+  <img src="https://img.shields.io/badge/unsafe%20in%20abi%20crates-0-success.svg" alt="unsafe in ABI crates: 0">
+  <img src="https://img.shields.io/badge/milestone-M0%20%2F%20M7-lightgrey.svg" alt="Milestone M0 of M7">
+</p>
+
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.pt-BR.md">Português</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.pl.md">Polski</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.vi.md">Tiếng Việt</a> ·
+  <a href="README.ar.md">العربية</a>
+</p>
 
 > Status: **pre-alpha / RFC stage.** Nothing here boots yet. That is the point of an RFC stage.
 
 **Start here → [`MANIFESTO.md`](MANIFESTO.md)** — the argument. This file is the manual.
+
+Translations are community-maintained and may lag the English original. See [`docs/i18n.md`](docs/i18n.md).
 
 ---
 

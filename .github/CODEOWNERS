@@ -1,0 +1,22 @@
+# Code owners
+#
+# Every component in GOVERNANCE.md is currently unowned. That is the project's
+# bottleneck, and this file makes it visible: when you claim a component, add a
+# line here in the same PR that updates the ownership table.
+#
+# Syntax: <path> <owner> [<owner>...]
+
+# Default: the maintainer, until someone claims something.
+*                               @gitstq
+
+# Infrastructure and process
+/.github/                       @gitstq
+/Cargo.toml                     @gitstq
+/CONTRIBUTING.md                @gitstq
+/GOVERNANCE.md                  @gitstq
+/docs/i18n.md                   @gitstq
+
+# Crate owners — uncomment and fill in when claimed.
+# /crates/nt-abi/               @your-handle
+# /crates/kernel/               @your-handle
+# /crates/conformance/          @your-handle

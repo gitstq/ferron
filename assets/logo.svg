@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ferron">
+  <title>Ferron</title>
+  <defs>
+    <linearGradient id="forge" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#e57a52"/>
+      <stop offset="0.5" stop-color="#d2603a"/>
+      <stop offset="1" stop-color="#9e3f26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- a forged bolt head: the object, the handle, the thing that holds -->
+  <polygon points="480,256 368,450 144,450 32,256 144,62 368,62" fill="url(#forge)"/>
+
+  <!-- bevel: one hammer strike, caught in the light -->
+  <polygon points="466,256 361,438 151,438 46,256 151,74 361,74"
+           fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3"/>
+
+  <!-- the mark: a heavy geometric F, cut out of the metal -->
+  <g fill="#0b0b0d">
+    <rect x="176" y="140" width="62" height="232"/>
+    <rect x="176" y="140" width="176" height="62"/>
+    <rect x="176" y="245" width="142" height="62"/>
+  </g>
+</svg>
