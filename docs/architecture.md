@@ -40,6 +40,7 @@
 | `fs/*` | `no_std` | FAT32, NTFS (read) | low |
 | `pe` | `no_std` | PE/COFF parsing and loading | low |
 | `nt` | `no_std` | Syscall dispatch table | low |
+| `conformance` | `no_std` | Executable specs of NT behavior; runs against any implementation | **forbidden** |
 | `kernel` | `no_std`, binary | Wiring, init order, panic handler | low |
 | `xtask` | host | Build, QEMU, CI glue | n/a |
 

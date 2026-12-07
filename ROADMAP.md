@@ -137,6 +137,59 @@ Graphics (Vulkan first, D3D via translation), networking (Winsock over a Rust TC
 
 ---
 
+## The parallel track: the scoreboard
+
+The kernel is one track. The other is [`ferron-conformance`](docs/conformance.md) — executable specs of NT behavior that run against any implementation and produce a number.
+
+These two tracks advance together. A milestone is not complete until its specs pass.
+
+| Milestone | Specs | What the number means |
+| --- | --- | --- |
+| M0 | 8 | the harness works |
+| M1 | 40 | boot and memory semantics pinned |
+| M2 | 90 | scheduling and sync semantics pinned |
+| M3 | 200 | the object model is *specified*, not just implemented |
+| M4 | 450 | I/O and filesystem semantics |
+| M5 | 1,000 | enough surface to run real programs |
+| M6 | 2,000 | Win32 subset specified |
+| M7 | 5,000+ | a compatibility claim worth arguing about |
+
+This is why the conformance crate ships at M0 and not at M5. It is the project's feedback loop; a feedback loop added late has nothing to regulate.
+
+---
+
+## Beyond M7 — the second decade
+
+M7 is "a daily-driver candidate." It is not the end of the project. Three phases follow, and they are worth writing down now because they determine what to build *first*.
+
+### Phase 2 — Ecosystem (years 3–6)
+
+- **Driver SDK.** A Rust driver crate, templates, and a testing harness so writing a Ferron driver is a weekend, not a month. This is the make-or-break: an OS without drivers is a demo.
+- **Hardware enablement program.** A published list of machines that boot, contributed by users, with a tier system (boots / mostly works / daily driver). People want to know if their laptop is on the list before they try.
+- **Progressive app compatibility.** Not "run all of Windows" — a public, per-application compatibility database, the way Wine's AppDB works. Measured, not promised.
+- **Package management.** Borrow the good ideas; do not invent a new format for its own sake.
+- **The conformance suite as a standalone product.** Versioned releases, a machine-readable report format, and adoption by other NT-compatible projects. This is the piece that outlives us.
+
+### Phase 3 — Rigour (years 5–8)
+
+- **Formal verification of the unsafe core.** The framekernel direction (see [`docs/prior-art.md`](docs/prior-art.md)): shrink the trusted core until it is small enough to reason about with Kani or Verus. The crate boundaries chosen at M0 decide whether this is possible at all.
+- **A published safety ledger.** `unsafe` count per crate, per release, with a diff. "This release added 12 unsafe blocks and removed 31" is a sentence no C kernel can print.
+- **Security response process.** A real disclosure policy, a CVE process, and signed releases — before anyone depends on this, not after.
+
+### Phase 4 — Institution (years 6–10)
+
+- A neutral foundation or project-owned legal entity, with elected governance (see [`GOVERNANCE.md`](GOVERNANCE.md)).
+- Funding that does not buy control: grants, corporate sponsorship with capped committee seats, no acquisition path.
+- An education track: a course built on this repo, the way `rCore-Tutorial` is used. The people who learn on Ferron are the people who maintain it in year eight.
+
+### The failure branch
+
+Worth stating plainly: this project may not succeed. If the kernel stalls at M4, two artifacts still stand — the **conformance suite** and the **safety ledger**. Both are useful to anyone building NT-compatible systems, including projects that are not ours.
+
+That is deliberate. A project whose only output is itself has one way to fail. This one has a fallback that is worth having on its own.
+
+---
+
 ## Explicit non-goals
 
 - **Binary compatibility with kernel-mode drivers.** Existing `.sys` drivers will not load. A Rust driver model is the whole point; emulating WDM would import every bug we are trying to leave behind.

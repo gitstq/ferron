@@ -2,7 +2,13 @@
 
 **A memory-safe, Windows-compatible system stack — written from scratch in Rust.**
 
+[![CI](https://github.com/gitstq/ferron/actions/workflows/ci.yml/badge.svg)](https://github.com/gitstq/ferron/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Specs](https://img.shields.io/badge/NT%20ABI%20specs-8-informational.svg)](crates/conformance/src/lib.rs)
+
 > Status: **pre-alpha / RFC stage.** Nothing here boots yet. That is the point of an RFC stage.
+
+**Start here → [`MANIFESTO.md`](MANIFESTO.md)** — the argument. This file is the manual.
 
 ---
 
@@ -30,6 +36,24 @@ Because the pitch "rewrite Windows to make it more stable" is the wrong pitch, a
 - **Memory safety is a kernel property, not a language feature.** ~70% of severe vulnerabilities in large C/C++ codebases are memory-safety bugs. A kernel where the default is safe and `unsafe` is enumerated, reviewed, and counted is a *different class of system*.
 - **The NT object model is genuinely good design.** Handles, reference counting, and a uniform I/O request model are worth preserving. The problem was never the architecture — it was the implementation language and the accumulated surface.
 - **Microsoft already agrees, partially.** Rust is shipping inside the Windows kernel today. This project is the open, from-scratch version of that argument, with the source available to everyone.
+
+## Three things, not one
+
+Most OS projects build a kernel and ask you to believe in it. This one builds three things, because a claim you cannot check is not an engineering claim.
+
+| | What | Why it exists |
+| --- | --- | --- |
+| **1** | **The kernel** — NT ABI, Rust, kernel-first | the thing itself |
+| **2** | **[The conformance suite](docs/conformance.md)** — executable specs of NT behavior | turns "we're building an OS" into a number |
+| **3** | **The safety ledger** — a public count of `unsafe`, enforced in CI | makes the central claim falsifiable |
+
+The conformance suite is the reason this project is joinable. It runs against Ferron, ReactOS, Wine, or a real Windows VM, and it produces a sentence like:
+
+```
+ferron: 47/50 passing (94%), 3 failed, 162 unsupported
+```
+
+A roadmap is a promise. That sentence is evidence. Writing a spec takes an evening and no kernel experience — see [`docs/conformance.md`](docs/conformance.md).
 
 ## Architecture at a glance
 
@@ -72,7 +96,8 @@ Detailed scope and definition-of-done per milestone: [`ROADMAP.md`](ROADMAP.md)
 
 You do not need to write a kernel to be useful. In rough order of current need:
 
-- **Write an RFC.** The highest-leverage contribution right now is argument, not code. Start from [`rfcs/0000-template.md`](rfcs/0000-template.md).
+- **Write a spec.** The most joinable contribution: pick a documented NT behavior, write thirty lines, register it. No kernel experience, no QEMU, no hardware. See [`docs/conformance.md`](docs/conformance.md).
+- **Write an RFC.** The highest-leverage contribution is argument, not code. Start from [`rfcs/0000-template.md`](rfcs/0000-template.md).
 - **Own a component.** See the ownership table in [`GOVERNANCE.md`](GOVERNANCE.md). Unowned areas are the bottleneck.
 - **Translate and explain.** `README.zh-CN.md` needs a maintainer; so does the docs site.
 - **Test on real hardware.** Once M1 lands, "does it boot on your laptop" is data we cannot generate ourselves.

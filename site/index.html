@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferron — a memory-safe, Windows-compatible system stack</title>
+<meta name="description" content="Ferron is a from-scratch, memory-safe implementation of the NT ABI in Rust. Kernel-first, with a public conformance suite that turns progress into a number.">
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --bg-soft: #121215;
+    --line: #232329;
+    --line-bright: #33333c;
+    --fg: #e8e6e3;
+    --fg-dim: #9a978f;
+    --fg-faint: #6b6862;
+    --rust: #d2603a;
+    --rust-dim: #8a3f26;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- nav ---------- */
+  nav {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(11,11,13,.86);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-size: 15px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .brand span { color: var(--rust); }
+  nav ul {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .06em;
+  }
+  nav a { color: var(--fg-dim); text-decoration: none; }
+  nav a:hover { color: var(--fg); }
+  @media (max-width: 680px) { nav ul { display: none; } }
+
+  /* ---------- hero ---------- */
+  header { padding: 96px 0 72px; }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin: 0 0 28px;
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--rust-dim);
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(38px, 6.4vw, 66px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 0 0 28px;
+    max-width: 20ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .lede {
+    font-size: 19px;
+    color: var(--fg-dim);
+    max-width: 60ch;
+    margin: 0 0 40px;
+  }
+  .lede strong { color: var(--fg); font-weight: 500; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-decoration: none;
+    border: 1px solid var(--line-bright);
+    border-radius: 3px;
+    color: var(--fg);
+    transition: background .16s, border-color .16s;
+  }
+  .btn:hover { background: var(--bg-soft); border-color: var(--fg-faint); }
+  .btn.primary {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: #160a06;
+    font-weight: 600;
+  }
+  .btn.primary:hover { background: #e0714a; border-color: #e0714a; }
+
+  /* ---------- scoreboard ---------- */
+  .score {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+    padding: 30px 0;
+  }
+  .score .wrap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 680px) {
+    .score .wrap { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat .n {
+    font-family: var(--mono);
+    font-size: 26px;
+    color: var(--fg);
+    letter-spacing: -.02em;
+  }
+  .stat .n small { font-size: 13px; color: var(--fg-faint); }
+  .stat .l {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+    margin-top: 4px;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--rust);
+    letter-spacing: .1em;
+    padding-top: 4px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    margin: 0;
+  }
+
+  p { max-width: 66ch; color: var(--fg-dim); }
+  p strong { color: var(--fg); font-weight: 500; }
+
+  /* three things */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  @media (max-width: 780px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg);
+    padding: 30px 26px;
+  }
+  .card .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 10px;
+    letter-spacing: -.01em;
+  }
+  .card p { font-size: 15px; margin: 0; max-width: none; }
+
+  /* terminal */
+  pre {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    background: #08080a;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--rust-dim);
+    padding: 20px 22px;
+    overflow-x: auto;
+    color: var(--fg-dim);
+    margin: 28px 0 0;
+  }
+  pre .ok { color: #7fa650; }
+  pre .warn { color: var(--rust); }
+  pre .dim { color: var(--fg-faint); }
+
+  /* roadmap */
+  .track {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  @media (max-width: 780px) { .track { grid-template-columns: repeat(4, 1fr); } }
+  .step {
+    background: var(--bg);
+    padding: 18px 12px 20px;
+  }
+  .step .m {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--fg-faint);
+  }
+  .step .t {
+    font-size: 13.5px;
+    color: var(--fg);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  .step.now { background: var(--bg-soft); box-shadow: inset 0 2px 0 var(--rust); }
+  .step.now .m { color: var(--rust); }
+
+  /* refuse list */
+  .refuse { list-style: none; padding: 0; margin: 0; }
+  .refuse li {
+    display: flex;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--fg-dim);
+    font-size: 15.5px;
+  }
+  .refuse li:last-child { border-bottom: 0; }
+  .refuse li b { color: var(--fg); font-weight: 500; }
+  .refuse .x {
+    font-family: var(--mono);
+    color: var(--rust-dim);
+    flex: none;
+    font-size: 13px;
+    padding-top: 3px;
+  }
+
+  /* footer */
+  footer { padding: 56px 0 72px; }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--fg-dim);
+    max-width: 46ch;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .links {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    display: flex;
+    gap: 20px;
+  }
+  .links a { color: var(--fg-faint); text-decoration: none; }
+  .links a:hover { color: var(--rust); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Ferr<span>o</span>n</a>
+    <ul>
+      <li><a href="#what">What</a></li>
+      <li><a href="#scoreboard">Scoreboard</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#refuse">Refusals</a></li>
+      <li><a href="https://github.com/gitstq/ferron">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Pre-alpha &middot; RFC stage</p>
+    <h1>The interfaces are fine.<br>The <em>implementation language</em> is not.</h1>
+    <p class="lede">
+      Ferron is a from-scratch, memory-safe implementation of the NT ABI in Rust.
+      Not a Windows fork — you cannot fork what you cannot read.
+      <strong>Kernel first, scoreboard always.</strong>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md">Read the manifesto</a>
+      <a class="btn" href="https://github.com/gitstq/ferron">Source</a>
+    </div>
+  </div>
+</header>
+
+<div class="score" id="scoreboard">
+  <div class="wrap">
+    <div class="stat"><div class="n">8</div><div class="l">NT ABI specs</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Crates</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">unsafe in ABI crates</div></div>
+    <div class="stat"><div class="n">M0<small>/M7</small></div><div class="l">Milestone</div></div>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Three things, not one</h2>
+    </div>
+    <p>
+      Most operating-system projects build a kernel and ask you to believe in it.
+      A claim you cannot check is not an engineering claim, so we build the thing
+      that checks it too.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">01 / The kernel</div>
+        <h3>NT ABI, in Rust</h3>
+        <p>Object manager, I/O manager, memory manager, security monitor. Kernel components sequenced by dependency, not by how interesting they are.</p>
+      </div>
+      <div class="card">
+        <div class="tag">02 / The suite</div>
+        <h3>Executable specs</h3>
+        <p>Falsifiable statements about NT behavior that run against Ferron, ReactOS, Wine, or a real Windows VM. It produces a number, and a number recruits.</p>
+      </div>
+      <div class="card">
+        <div class="tag">03 / The ledger</div>
+        <h3>Counted unsafe</h3>
+        <p>Every <code>unsafe</code> block is a keyword, not a vibe. Counted per crate, gated in CI, printed per release. This is the whole argument.</p>
+      </div>
+    </div>
+
+    <pre><span class="dim">$</span> cargo test -p ferron-conformance
+<span class="ok">running 6 tests ... test result: ok. 6 passed</span>
+
+<span class="dim">$</span> ferron-conformance --against ferron
+ferron: 47/50 passing (94%), 3 failed, 162 unsupported
+<span class="dim">$</span> ferron-conformance --against windows-11-vm
+windows-11-vm: 50/50 passing (100%)   <span class="dim"># ground truth</span></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Safety is an accounting property</h2>
+    </div>
+    <p>
+      In C, <code>unsafe</code> is everywhere, so it is nowhere. You cannot enumerate it,
+      count it, or tell a contributor that their pull request made things worse.
+      Every audit is a sample, never a census.
+    </p>
+    <p>
+      In Rust it is a keyword. You can grep it, count it per crate, gate it in CI,
+      and put a <strong>budget</strong> on it. That single change converts
+      &ldquo;we tried hard&rdquo; into &ldquo;here is the number&rdquo;.
+      Everything else in this project follows from it.
+    </p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Kernel first, by dependency</h2>
+    </div>
+    <p>
+      You cannot schedule threads before you have a page allocator. Every milestone
+      closes with a demo that runs — no demo, no milestone. That rule is the only
+      thing standing between this and another abandoned big-bang rewrite.
+    </p>
+    <div class="track">
+      <div class="step now"><div class="m">M0</div><div class="t">Bootstrap<br><span style="color:var(--fg-faint);font-size:12px">RFCs, CI, specs</span></div></div>
+      <div class="step"><div class="m">M1</div><div class="t">Boot &amp; memory</div></div>
+      <div class="step"><div class="m">M2</div><div class="t">Scheduler &amp; sync</div></div>
+      <div class="step"><div class="m">M3</div><div class="t">Object model</div></div>
+      <div class="step"><div class="m">M4</div><div class="t">I/O &amp; storage</div></div>
+      <div class="step"><div class="m">M5</div><div class="t">PE loader &amp; syscalls</div></div>
+      <div class="step"><div class="m">M6</div><div class="t">Win32 subset</div></div>
+      <div class="step"><div class="m">M7</div><div class="t">Ecosystem</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="refuse">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>What we refuse to do</h2>
+    </div>
+    <ul class="refuse">
+      <li><span class="x">&#10005;</span><span><b>Decompile anything.</b> Clean-room or nothing. One contaminated PR can poison a decade of work.</span></li>
+      <li><span class="x">&#10005;</span><span><b>Chase the whole Windows desktop.</b> A subset chosen by what people need, not by what screenshots well.</span></li>
+      <li><span class="x">&#10005;</span><span><b>Promise a date.</b> Anyone who gives you one about an operating system is selling something.</span></li>
+      <li><span class="x">&#10005;</span><span><b>Pretend drivers will work.</b> Existing <code>.sys</code> drivers will never load. It is on the front page.</span></li>
+      <li><span class="x">&#10005;</span><span><b>Let the unsafe count rise quietly.</b> A pull request that adds <code>unsafe</code> without saying so fails CI.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p class="quote">
+      &ldquo;Ferron is the old word for an ironworker. Not the iron &mdash; the person
+      who works it. This project is named after the labour, because the labour is
+      the scarce thing.&rdquo;
+    </p>
+    <div class="links">
+      <a href="https://github.com/gitstq/ferron">GitHub</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md">Manifesto</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/LICENSE">MIT</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
