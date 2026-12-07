@@ -6,7 +6,7 @@ If you are going to pitch this project anywhere, these are the objections you wi
 
 ### "Isn't rewriting Windows impossible?"
 
-Yes — rewriting *Windows* is impossible, and that is not what this is. Windows is proprietary: no source, no license to modify, no redistribution rights. `nt-rs` does not touch Microsoft's code.
+Yes — rewriting *Windows* is impossible, and that is not what this is. Windows is proprietary: no source, no license to modify, no redistribution rights. Ferron does not touch Microsoft's code.
 
 What we build is a **new system that speaks the same ABI**, the way ReactOS has done for 25 years. The question is not "can you rewrite Windows," it is "can a from-scratch kernel run Windows binaries." That question has a known answer: yes, expensively.
 
@@ -24,7 +24,7 @@ Because you cannot. Windows is closed; there is no contribution path for an outs
 
 ### "How is this different from ReactOS?"
 
-| | ReactOS | nt-rs |
+| | ReactOS | Ferron |
 | --- | --- | --- |
 | Language | C | Rust, `unsafe` audited |
 | Driver model | WDM emulation | Rust-native traits |

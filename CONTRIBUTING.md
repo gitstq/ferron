@@ -4,7 +4,7 @@ Thanks for showing up. Read the two short sections below before your first PR â€
 
 ## 1. Clean-room rules (non-negotiable)
 
-`nt-rs` is a clean-room reimplementation of publicly documented behavior. To keep that true:
+Ferron is a clean-room reimplementation of publicly documented behavior. To keep that true:
 
 **Allowed sources**
 - Microsoft Learn / MSDN documentation, published headers, and the documented NT ABI

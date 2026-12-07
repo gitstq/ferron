@@ -8,7 +8,7 @@
 
 ## Summary
 
-`nt-rs` builds a new operating-system stack in Rust that speaks the NT ABI: it boots on x86_64 UEFI hardware, provides an NT-shaped executive (object manager, I/O manager, memory manager, process manager, security reference monitor), and can load and run PE binaries that use a documented subset of NT system calls.
+Ferron builds a new operating-system stack in Rust that speaks the NT ABI: it boots on x86_64 UEFI hardware, provides an NT-shaped executive (object manager, I/O manager, memory manager, process manager, security reference monitor), and can load and run PE binaries that use a documented subset of NT system calls.
 
 It is not a modification of Windows. It is a from-scratch, clean-room implementation of publicly documented interfaces.
 
@@ -57,7 +57,7 @@ A contributor's mental model:
 
 A milestone is complete only when its demo is recorded and reproducible from a clean checkout by a third party. Feature checklists are not completion criteria.
 
-Project-level success at M5: a third-party developer compiles a small Rust or C program for `x86_64-pc-windows-msvc`, copies the `.exe` to an `nt-rs` machine, and it runs.
+Project-level success at M5: a third-party developer compiles a small Rust or C program for `x86_64-pc-windows-msvc`, copies the `.exe` to a Ferron machine, and it runs.
 
 ### The five invariants
 

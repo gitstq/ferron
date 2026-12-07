@@ -1,4 +1,4 @@
-# nt-rs
+# Ferron
 
 **A memory-safe, Windows-compatible system stack — written from scratch in Rust.**
 
@@ -8,7 +8,7 @@
 
 ## What this is
 
-`nt-rs` is a community effort to build an operating-system stack that:
+Ferron is a community effort to build an operating-system stack that:
 
 1. is **written in Rust from the first line**, with `unsafe` treated as a scarce, audited resource;
 2. speaks the **NT ABI** — it can load PE binaries and serve a subset of NT system calls, so existing Windows software has a path to run;
@@ -76,7 +76,7 @@ You do not need to write a kernel to be useful. In rough order of current need:
 - **Own a component.** See the ownership table in [`GOVERNANCE.md`](GOVERNANCE.md). Unowned areas are the bottleneck.
 - **Translate and explain.** `README.zh-CN.md` needs a maintainer; so does the docs site.
 - **Test on real hardware.** Once M1 lands, "does it boot on your laptop" is data we cannot generate ourselves.
-- **Write code.** Start with [`good first issue`](https://github.com/gitstq/nt-rs/labels/good%20first%20issue) — real tasks, scoped to one sitting.
+- **Write code.** Start with [`good first issue`](https://github.com/gitstq/ferron/labels/good%20first%20issue) — real tasks, scoped to one sitting.
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before your first PR. The **clean-room rules** in it are not optional.
 
@@ -94,6 +94,10 @@ If you are unsure whether a source is acceptable, **ask before you write code**,
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Dual MIT/Apache-2.0 is under discussion in [RFC-0002](rfcs/).
+
+## Why "Ferron"?
+
+A *ferron* is an ironworker — from Latin *ferrum*, iron, the same root as "ferrous" and the same element that gives rust its colour. The name is for the people who work the metal, not the metal itself. That is the honest description of what this project needs.
 
 ---
 

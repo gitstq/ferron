@@ -68,7 +68,7 @@ Modelled on `Arc`, but with a twist: the drop path runs at high IRQL, so it cann
 
 Every prior Windows-compatible project (ReactOS most notably) had to implement WDM, because that is what drivers are written against. WDM is a C API built on callback tables, `DRIVER_OBJECT`, and manual reference counting — the exact shape Rust is worst at expressing safely.
 
-We are not doing that. `nt-rs` defines a **trait-based driver model** in Rust, and treats existing `.sys` drivers as out of scope (see ROADMAP non-goals).
+We are not doing that. Ferron defines a **trait-based driver model** in Rust, and treats existing `.sys` drivers as out of scope (see ROADMAP non-goals).
 
 This is a real trade-off:
 

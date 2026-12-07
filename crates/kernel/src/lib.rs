@@ -1,4 +1,4 @@
-//! The `nt-rs` kernel.
+//! The Ferron kernel.
 //!
 //! At M0 this crate contains the boot skeleton and the panic path — nothing
 //! else. That is intentional: the init order in [`boot`] is the contract the
@@ -94,7 +94,7 @@ impl InitStep {
 /// memory map still valid. The caller must not return.
 pub unsafe fn boot() -> ! {
     let mut out = SerialConsole;
-    let _ = fmt::Write::write_str(&mut out, "nt-rs: boot\n");
+    let _ = fmt::Write::write_str(&mut out, "ferron: boot\n");
     for step in InitStep::ALL {
         let _ = fmt::Write::write_str(&mut out, step.label());
         let _ = fmt::Write::write_str(&mut out, "\n");
