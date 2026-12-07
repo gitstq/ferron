@@ -1,0 +1,13 @@
+[package]
+name = "nt-abi"
+description = "NT ABI type definitions: status codes, calling conventions, and shared structures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

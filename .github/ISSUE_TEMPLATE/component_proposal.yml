@@ -1,0 +1,68 @@
+name: Component proposal
+description: Propose taking ownership of a component, or propose a new one.
+title: "[component] "
+labels: ["component", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for stepping up. You do not need kernel experience to claim a component —
+        you need to have read the relevant material and to be willing to review other
+        people's PRs for it.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component?
+      options:
+        - boot (UEFI loader)
+        - arch-x86_64
+        - mm (memory management)
+        - sched (scheduler / IRQL)
+        - sync (synchronization)
+        - ob (object manager)
+        - se (security)
+        - lpc (IPC)
+        - io (I/O manager + driver framework)
+        - fs (filesystems)
+        - pe (PE loader)
+        - nt (syscall dispatch)
+        - cm (registry)
+        - win32 (user-mode subset)
+        - docs / translation
+        - xtask / CI
+        - new component (describe below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: What have you built or read that is relevant? "Nothing yet, but I read Windows Internals ch. 3 and the rCore tutorial" is a fine answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: first-steps
+    attributes:
+      label: First three things you would do
+      description: Concrete, small, and verifiable. This is what the maintainer will respond to.
+      placeholder: |
+        1. Write RFC-0005 proposing the handle table layout
+        2. Land a `#![forbid(unsafe_code)]` reference-counting skeleton with tests
+        3. Review any ob PRs within 7 days
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: commitments
+    attributes:
+      label: Commitments
+      options:
+        - label: I have read CONTRIBUTING.md, including the clean-room rules.
+          required: true
+        - label: I understand this is a multi-year effort and I am not promising a deadline.
+          required: true
+        - label: I will respond to my component's issues within 90 days, or hand it back.
+          required: true

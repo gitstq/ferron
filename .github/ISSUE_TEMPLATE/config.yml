@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Design discussion
+    url: https://github.com/gitstq/nt-rs/discussions
+    about: "Open-ended design questions belong here, not in an issue. If it might become a decision, write an RFC."
+  - name: Read the RFCs first
+    url: https://github.com/gitstq/nt-rs/tree/main/rfcs
+    about: "Most 'why don't you just…' questions are already answered in RFC-0001 or docs/faq.md."
+  - name: Clean-room rules
+    url: https://github.com/gitstq/nt-rs/blob/main/CONTRIBUTING.md
+    about: "Read before you write code that touches an ABI detail. Seriously."

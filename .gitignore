@@ -1,0 +1,24 @@
+# Rust
+/target
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Build artifacts
+*.o
+*.bin
+*.img
+*.iso
+*.efi
+/out
+
+# QEMU / debug
+*.log
+*.qemu
+.gdb_history
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store

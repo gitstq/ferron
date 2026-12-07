@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  check:
+    name: fmt + clippy + test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --all
+
+  no-std:
+    name: no_std build (x86_64-unknown-none)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-none
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p nt-kernel --target x86_64-unknown-none
+
+  unsafe-budget:
+    name: unsafe budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Crates that must contain zero `unsafe`. This list is the enforcement
+      # mechanism behind docs/architecture.md's unsafe-budget table.
+      - name: forbid unsafe in ABI crates
+        run: |
+          set -eu
+          fail=0
+          for f in crates/nt-abi/src/*.rs; do
+            if grep -nE 'unsafe[[:space:]]*\{|unsafe[[:space:]]+fn|unsafe[[:space:]]+impl' "$f"; then
+              echo "::error file=$f::unsafe block found in a #![forbid(unsafe_code)] crate"
+              fail=1
+            fi
+          done
+          exit $fail

@@ -1,0 +1,51 @@
+name: Hardware report
+description: "Does it boot on your machine?" — the data we cannot generate in CI.
+title: "[hw] "
+labels: ["hardware", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Once M1 lands, these reports are the project's most valuable dataset. Be precise:
+        "it hangs" is not a report, "serial stops after `paging` on a ThinkPad T480" is.
+
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      placeholder: "ThinkPad T480, i5-8250U, BIOS 1.32"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Boots to the console prompt
+        - Boots partially, hangs at a named init step
+        - Firmware rejects the image
+        - Black screen, no serial output
+        - Works but a device is missing
+    validations:
+      required: true
+
+  - type: input
+    id: step
+    attributes:
+      label: Last init step printed
+      placeholder: "heap"
+
+  - type: textarea
+    id: serial
+    attributes:
+      label: Serial log
+      render: shell
+      description: Paste everything, including the memory map dump.
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 
+      options:
+        - label: I am willing to re-test on this machine for future milestones.

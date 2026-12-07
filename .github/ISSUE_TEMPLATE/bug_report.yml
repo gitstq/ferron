@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the tree is wrong — a test fails, the build breaks, the docs lie.
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this is a boot failure on real hardware, use the **Hardware report** template instead.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Exact commands, from a clean checkout.
+      placeholder: |
+        git clean -xdf
+        cargo xtask check
+    validations:
+      required: true
+
+  - type: input
+    id: toolchain
+    attributes:
+      label: Toolchain and OS
+      placeholder: "rustc 1.94.0 / x86_64-pc-windows-msvc / Windows 11 26100"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      render: shell
