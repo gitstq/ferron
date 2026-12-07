@@ -29,7 +29,6 @@
   }
 
   * { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -43,299 +42,224 @@
   }
 
   a { color: inherit; }
+  code { font-family: var(--mono); font-size: .9em; color: var(--fg); }
 
-  .wrap {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 28px;
+  .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
   /* ---------- nav ---------- */
   nav {
     border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    background: rgba(11,11,13,.86);
+    position: sticky; top: 0;
+    background: rgba(11,11,13,.88);
     backdrop-filter: blur(12px);
     z-index: 10;
   }
   nav .wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; gap: 20px;
   }
   .brand {
-    font-family: var(--mono);
-    font-size: 15px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--fg);
+    font-family: var(--mono); font-size: 15px;
+    letter-spacing: .16em; text-transform: uppercase;
+    text-decoration: none; color: var(--fg); flex: none;
   }
   .brand span { color: var(--rust); }
+  .navright { display: flex; align-items: center; gap: 26px; min-width: 0; }
   nav ul {
-    display: flex;
-    gap: 26px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: .06em;
+    display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em;
   }
-  nav a { color: var(--fg-dim); text-decoration: none; }
+  nav a { color: var(--fg-dim); text-decoration: none; white-space: nowrap; }
   nav a:hover { color: var(--fg); }
-  @media (max-width: 680px) { nav ul { display: none; } }
+
+  .lang select {
+    appearance: none;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--fg-dim); background-color: transparent;
+    border: 1px solid var(--line-bright); border-radius: 3px;
+    padding: 5px 24px 5px 9px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--fg-faint) 50%),
+                      linear-gradient(135deg, var(--fg-faint) 50%, transparent 50%);
+    background-position: calc(100% - 12px) 52%, calc(100% - 7px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .lang select:hover { color: var(--fg); border-color: var(--fg-faint); }
+  .lang select:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+  .lang option { background: #16161a; color: var(--fg); }
+
+  @media (max-width: 760px) { nav ul { display: none; } }
 
   /* ---------- hero ---------- */
-  header { padding: 96px 0 72px; }
+  header { padding: 92px 0 70px; }
 
   .kicker {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin: 0 0 28px;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--rust); margin: 0 0 26px;
   }
   .kicker::before {
-    content: "";
-    display: inline-block;
-    width: 28px;
-    height: 1px;
-    background: var(--rust-dim);
-    vertical-align: middle;
-    margin-right: 12px;
+    content: ""; display: inline-block;
+    width: 28px; height: 1px; background: var(--rust-dim);
+    vertical-align: middle; margin-inline-end: 12px;
   }
 
   h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(38px, 6.4vw, 66px);
-    line-height: 1.08;
-    letter-spacing: -.02em;
-    margin: 0 0 28px;
-    max-width: 20ch;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(36px, 6.2vw, 64px);
+    line-height: 1.1; letter-spacing: -.02em;
+    margin: 0 0 26px; max-width: 22ch;
   }
-  h1 em {
-    font-style: italic;
-    color: var(--rust);
-  }
+  h1 em { font-style: italic; color: var(--rust); }
 
   .lede {
-    font-size: 19px;
-    color: var(--fg-dim);
-    max-width: 60ch;
-    margin: 0 0 40px;
+    font-size: 18.5px; color: var(--fg-dim);
+    max-width: 62ch; margin: 0 0 38px;
   }
   .lede strong { color: var(--fg); font-weight: 500; }
 
   .cta { display: flex; flex-wrap: wrap; gap: 14px; }
 
   .btn {
-    display: inline-block;
-    padding: 13px 24px;
-    font-family: var(--mono);
-    font-size: 13px;
-    letter-spacing: .04em;
-    text-decoration: none;
-    border: 1px solid var(--line-bright);
-    border-radius: 3px;
-    color: var(--fg);
+    display: inline-block; padding: 13px 24px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: .04em;
+    text-decoration: none; border: 1px solid var(--line-bright);
+    border-radius: 3px; color: var(--fg);
     transition: background .16s, border-color .16s;
   }
   .btn:hover { background: var(--bg-soft); border-color: var(--fg-faint); }
   .btn.primary {
-    background: var(--rust);
-    border-color: var(--rust);
-    color: #160a06;
-    font-weight: 600;
+    background: var(--rust); border-color: var(--rust);
+    color: #160a06; font-weight: 600;
   }
   .btn.primary:hover { background: #e0714a; border-color: #e0714a; }
 
   /* ---------- scoreboard ---------- */
   .score {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    border-block: 1px solid var(--line);
     background: var(--bg-soft);
     padding: 30px 0;
   }
   .score .wrap {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
   }
-  @media (max-width: 680px) {
-    .score .wrap { grid-template-columns: repeat(2, 1fr); }
-  }
+  @media (max-width: 680px) { .score .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .stat .n {
-    font-family: var(--mono);
-    font-size: 26px;
-    color: var(--fg);
-    letter-spacing: -.02em;
+    font-family: var(--mono); font-size: 26px;
+    color: var(--fg); letter-spacing: -.02em;
   }
   .stat .n small { font-size: 13px; color: var(--fg-faint); }
   .stat .l {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
-    margin-top: 4px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--fg-faint); margin-top: 4px;
   }
 
   /* ---------- sections ---------- */
-  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  section { padding: 80px 0; border-bottom: 1px solid var(--line); }
 
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 40px;
-  }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
   .sec-num {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--rust);
-    letter-spacing: .1em;
-    padding-top: 4px;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--rust); letter-spacing: .1em; padding-top: 4px; flex: none;
   }
   h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(26px, 3.4vw, 36px);
-    line-height: 1.2;
-    letter-spacing: -.015em;
-    margin: 0;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(25px, 3.3vw, 35px);
+    line-height: 1.2; letter-spacing: -.015em; margin: 0;
   }
 
   p { max-width: 66ch; color: var(--fg-dim); }
   p strong { color: var(--fg); font-weight: 500; }
 
-  /* three things */
   .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    margin-top: 8px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); margin-top: 8px;
   }
-  @media (max-width: 780px) { .cards { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--bg);
-    padding: 30px 26px;
-  }
+  @media (max-width: 780px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--bg); padding: 30px 26px; }
   .card .tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 14px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 14px;
   }
-  .card h3 {
-    font-size: 18px;
-    font-weight: 500;
-    margin: 0 0 10px;
-    letter-spacing: -.01em;
-  }
+  .card h3 { font-size: 18px; font-weight: 500; margin: 0 0 10px; letter-spacing: -.01em; }
   .card p { font-size: 15px; margin: 0; max-width: none; }
 
-  /* terminal */
   pre {
-    font-family: var(--mono);
-    font-size: 13.5px;
-    line-height: 1.75;
-    background: #08080a;
-    border: 1px solid var(--line);
-    border-left: 2px solid var(--rust-dim);
-    padding: 20px 22px;
-    overflow-x: auto;
-    color: var(--fg-dim);
-    margin: 28px 0 0;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.75;
+    background: #08080a; border: 1px solid var(--line);
+    border-inline-start: 2px solid var(--rust-dim);
+    padding: 20px 22px; overflow-x: auto; color: var(--fg-dim); margin: 28px 0 0;
+    direction: ltr; text-align: start;
   }
   pre .ok { color: #7fa650; }
-  pre .warn { color: var(--rust); }
   pre .dim { color: var(--fg-faint); }
 
-  /* roadmap */
   .track {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    margin-top: 8px;
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); margin-top: 8px;
   }
-  @media (max-width: 780px) { .track { grid-template-columns: repeat(4, 1fr); } }
-  .step {
-    background: var(--bg);
-    padding: 18px 12px 20px;
-  }
-  .step .m {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .1em;
-    color: var(--fg-faint);
-  }
-  .step .t {
-    font-size: 13.5px;
-    color: var(--fg);
-    margin-top: 8px;
-    line-height: 1.4;
-  }
+  @media (max-width: 780px) { .track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* Four 1fr columns at phone width leave ~80px per cell, and a single token
+     like "syscall" is wider than that. It overflows the cell, which widens the
+     whole document. Two columns plus breakable tokens keeps the page at 100%. */
+  @media (max-width: 560px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .step { background: var(--bg); padding: 18px 12px 20px; }
+  .step .m { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--fg-faint); }
+  .step .t { font-size: 13.5px; color: var(--fg); margin-top: 8px; line-height: 1.4; }
+  .step .s { font-size: 12px; color: var(--fg-faint); margin-top: 4px; }
+  .step .t, .step .s, .stat .l, .card p, .refuse li, .quote { overflow-wrap: anywhere; }
   .step.now { background: var(--bg-soft); box-shadow: inset 0 2px 0 var(--rust); }
   .step.now .m { color: var(--rust); }
 
-  /* refuse list */
   .refuse { list-style: none; padding: 0; margin: 0; }
   .refuse li {
-    display: flex;
-    gap: 18px;
-    padding: 16px 0;
+    display: flex; gap: 18px; padding: 16px 0;
     border-bottom: 1px solid var(--line);
-    color: var(--fg-dim);
-    font-size: 15.5px;
+    color: var(--fg-dim); font-size: 15.5px;
   }
   .refuse li:last-child { border-bottom: 0; }
   .refuse li b { color: var(--fg); font-weight: 500; }
   .refuse .x {
-    font-family: var(--mono);
-    color: var(--rust-dim);
-    flex: none;
-    font-size: 13px;
-    padding-top: 3px;
+    font-family: var(--mono); color: var(--rust-dim);
+    flex: none; font-size: 13px; padding-top: 3px;
   }
 
-  /* footer */
-  footer { padding: 56px 0 72px; }
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
-    align-items: flex-end;
-  }
+  /* ---------- footer ---------- */
+  footer { padding: 54px 0 70px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
   .quote {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 19px;
-    color: var(--fg-dim);
-    max-width: 46ch;
-    line-height: 1.5;
-    margin: 0;
+    font-family: var(--serif); font-style: italic; font-size: 18.5px;
+    color: var(--fg-dim); max-width: 46ch; line-height: 1.55; margin: 0;
   }
-  .links {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    display: flex;
-    gap: 20px;
-  }
+  .links { font-family: var(--mono); font-size: 12.5px; display: flex; gap: 20px; }
   .links a { color: var(--fg-faint); text-decoration: none; }
   .links a:hover { color: var(--rust); }
+
+  /* ---------- CJK ----------
+     `ch` is the width of a "0", which is roughly half a Han character, so a
+     max-width in ch overflows and breaks words mid-compound. Switch to em for
+     CJK, and undo the negative tracking that only suits Latin text. */
+  :lang(zh) h1, :lang(ja) h1, :lang(ko) h1 {
+    max-width: 17em; letter-spacing: 0; line-height: 1.22;
+  }
+  :lang(zh) p, :lang(ja) p, :lang(ko) p { max-width: 36em; }
+  /* `uppercase` is meaningless on Han and mangles the Latin words inside a
+     Chinese label ("个 crate" becomes "个 CRATE"). */
+  :lang(zh) .stat .l, :lang(ja) .stat .l, :lang(ko) .stat .l { text-transform: none; }
+  :lang(zh) .card .tag, :lang(ja) .card .tag, :lang(ko) .card .tag { letter-spacing: .06em; }
+
+  /* ---------- RTL ---------- */
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] .quote { letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -343,38 +267,56 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#">Ferr<span>o</span>n</a>
-    <ul>
-      <li><a href="#what">What</a></li>
-      <li><a href="#scoreboard">Scoreboard</a></li>
-      <li><a href="#roadmap">Roadmap</a></li>
-      <li><a href="#refuse">Refusals</a></li>
-      <li><a href="https://github.com/gitstq/ferron">GitHub</a></li>
-    </ul>
+    <div class="navright">
+      <ul>
+        <li><a href="#what" data-i18n="nav_what">What</a></li>
+        <li><a href="#scoreboard" data-i18n="nav_scoreboard">Scoreboard</a></li>
+        <li><a href="#roadmap" data-i18n="nav_roadmap">Roadmap</a></li>
+        <li><a href="#refuse" data-i18n="nav_refusals">Refusals</a></li>
+        <li><a href="https://github.com/gitstq/ferron">GitHub</a></li>
+      </ul>
+      <span class="lang">
+        <label for="lang" class="sr">Language</label>
+        <select id="lang" autocomplete="off">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="ru">Русский</option>
+          <option value="es">Español</option>
+          <option value="pt-BR">Português</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pl">Polski</option>
+          <option value="tr">Türkçe</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="ar">العربية</option>
+        </select>
+      </span>
+    </div>
   </div>
 </nav>
 
 <header>
   <div class="wrap">
-    <p class="kicker">Pre-alpha &middot; RFC stage</p>
-    <h1>The interfaces are fine.<br>The <em>implementation language</em> is not.</h1>
-    <p class="lede">
-      Ferron is a from-scratch, memory-safe implementation of the NT ABI in Rust.
-      Not a Windows fork — you cannot fork what you cannot read.
-      <strong>Kernel first, scoreboard always.</strong>
-    </p>
+    <p class="kicker" data-i18n="hero_kicker">Pre-alpha · RFC stage</p>
+    <h1 data-i18n-html="hero_h1">The interfaces are fine.<br>The <em>implementation language</em> is not.</h1>
+    <p class="lede" data-i18n-html="hero_lede">Ferron is a from-scratch, memory-safe implementation of the NT ABI in Rust. Not a Windows fork — you cannot fork what you cannot read. <strong>Kernel first, scoreboard always.</strong></p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md">Read the manifesto</a>
-      <a class="btn" href="https://github.com/gitstq/ferron">Source</a>
+      <a class="btn primary" href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md" data-i18n="hero_cta1">Read the manifesto</a>
+      <a class="btn" href="https://github.com/gitstq/ferron" data-i18n="hero_cta2">Source</a>
     </div>
   </div>
 </header>
 
 <div class="score" id="scoreboard">
   <div class="wrap">
-    <div class="stat"><div class="n">8</div><div class="l">NT ABI specs</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">Crates</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">unsafe in ABI crates</div></div>
-    <div class="stat"><div class="n">M0<small>/M7</small></div><div class="l">Milestone</div></div>
+    <div class="stat"><div class="n">8</div><div class="l" data-i18n="stat_specs">NT ABI specs</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-i18n="stat_crates">Crates</div></div>
+    <div class="stat"><div class="n">0</div><div class="l" data-i18n="stat_unsafe">unsafe in ABI crates</div></div>
+    <div class="stat"><div class="n">M0<small>/M7</small></div><div class="l" data-i18n="stat_milestone">Milestone</div></div>
   </div>
 </div>
 
@@ -382,28 +324,24 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">01</span>
-      <h2>Three things, not one</h2>
+      <h2 data-i18n="s1_h2">Three things, not one</h2>
     </div>
-    <p>
-      Most operating-system projects build a kernel and ask you to believe in it.
-      A claim you cannot check is not an engineering claim, so we build the thing
-      that checks it too.
-    </p>
+    <p data-i18n="s1_p">Most operating-system projects build a kernel and ask you to believe in it. A claim you cannot check is not an engineering claim, so we build the thing that checks it too.</p>
     <div class="cards">
       <div class="card">
-        <div class="tag">01 / The kernel</div>
-        <h3>NT ABI, in Rust</h3>
-        <p>Object manager, I/O manager, memory manager, security monitor. Kernel components sequenced by dependency, not by how interesting they are.</p>
+        <div class="tag" data-i18n="c1_tag">01 / The kernel</div>
+        <h3 data-i18n="c1_h3">NT ABI, in Rust</h3>
+        <p data-i18n="c1_p">Object manager, I/O manager, memory manager, security monitor. Kernel components sequenced by dependency, not by how interesting they are.</p>
       </div>
       <div class="card">
-        <div class="tag">02 / The suite</div>
-        <h3>Executable specs</h3>
-        <p>Falsifiable statements about NT behavior that run against Ferron, ReactOS, Wine, or a real Windows VM. It produces a number, and a number recruits.</p>
+        <div class="tag" data-i18n="c2_tag">02 / The suite</div>
+        <h3 data-i18n="c2_h3">Executable specs</h3>
+        <p data-i18n="c2_p">Falsifiable statements about NT behavior that run against Ferron, ReactOS, Wine, or a real Windows VM. It produces a number, and a number recruits.</p>
       </div>
       <div class="card">
-        <div class="tag">03 / The ledger</div>
-        <h3>Counted unsafe</h3>
-        <p>Every <code>unsafe</code> block is a keyword, not a vibe. Counted per crate, gated in CI, printed per release. This is the whole argument.</p>
+        <div class="tag" data-i18n="c3_tag">03 / The ledger</div>
+        <h3 data-i18n="c3_h3">Counted unsafe</h3>
+        <p data-i18n="c3_p">Every unsafe block is a keyword, not a vibe. Counted per crate, gated in CI, printed per release. This is the whole argument.</p>
       </div>
     </div>
 
@@ -421,19 +359,10 @@ windows-11-vm: 50/50 passing (100%)   <span class="dim"># ground truth</span></p
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">02</span>
-      <h2>Safety is an accounting property</h2>
+      <h2 data-i18n="s2_h2">Safety is an accounting property</h2>
     </div>
-    <p>
-      In C, <code>unsafe</code> is everywhere, so it is nowhere. You cannot enumerate it,
-      count it, or tell a contributor that their pull request made things worse.
-      Every audit is a sample, never a census.
-    </p>
-    <p>
-      In Rust it is a keyword. You can grep it, count it per crate, gate it in CI,
-      and put a <strong>budget</strong> on it. That single change converts
-      &ldquo;we tried hard&rdquo; into &ldquo;here is the number&rdquo;.
-      Everything else in this project follows from it.
-    </p>
+    <p data-i18n="s2_p1">In C, unsafe is everywhere, so it is nowhere. You cannot enumerate it, count it, or tell a contributor that their pull request made things worse. Every audit is a sample, never a census.</p>
+    <p data-i18n="s2_p2">In Rust it is a keyword. You can grep it, count it per crate, gate it in CI, and put a budget on it. That single change converts “we tried hard” into “here is the number”. Everything else follows from it.</p>
   </div>
 </section>
 
@@ -441,22 +370,18 @@ windows-11-vm: 50/50 passing (100%)   <span class="dim"># ground truth</span></p
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">03</span>
-      <h2>Kernel first, by dependency</h2>
+      <h2 data-i18n="s3_h2">Kernel first, by dependency</h2>
     </div>
-    <p>
-      You cannot schedule threads before you have a page allocator. Every milestone
-      closes with a demo that runs — no demo, no milestone. That rule is the only
-      thing standing between this and another abandoned big-bang rewrite.
-    </p>
+    <p data-i18n="s3_p">You cannot schedule threads before you have a page allocator. Every milestone closes with a demo that runs — no demo, no milestone. That rule is the only thing standing between this and another abandoned big-bang rewrite.</p>
     <div class="track">
-      <div class="step now"><div class="m">M0</div><div class="t">Bootstrap<br><span style="color:var(--fg-faint);font-size:12px">RFCs, CI, specs</span></div></div>
-      <div class="step"><div class="m">M1</div><div class="t">Boot &amp; memory</div></div>
-      <div class="step"><div class="m">M2</div><div class="t">Scheduler &amp; sync</div></div>
-      <div class="step"><div class="m">M3</div><div class="t">Object model</div></div>
-      <div class="step"><div class="m">M4</div><div class="t">I/O &amp; storage</div></div>
-      <div class="step"><div class="m">M5</div><div class="t">PE loader &amp; syscalls</div></div>
-      <div class="step"><div class="m">M6</div><div class="t">Win32 subset</div></div>
-      <div class="step"><div class="m">M7</div><div class="t">Ecosystem</div></div>
+      <div class="step now"><div class="m">M0</div><div class="t" data-i18n="m0">Bootstrap</div><div class="s" data-i18n="m0sub">RFCs, CI, specs</div></div>
+      <div class="step"><div class="m">M1</div><div class="t" data-i18n="m1">Boot &amp; memory</div></div>
+      <div class="step"><div class="m">M2</div><div class="t" data-i18n="m2">Scheduler &amp; sync</div></div>
+      <div class="step"><div class="m">M3</div><div class="t" data-i18n="m3">Object model</div></div>
+      <div class="step"><div class="m">M4</div><div class="t" data-i18n="m4">I/O &amp; storage</div></div>
+      <div class="step"><div class="m">M5</div><div class="t" data-i18n="m5">PE loader &amp; syscalls</div></div>
+      <div class="step"><div class="m">M6</div><div class="t" data-i18n="m6">Win32 subset</div></div>
+      <div class="step"><div class="m">M7</div><div class="t" data-i18n="m7">Ecosystem</div></div>
     </div>
   </div>
 </section>
@@ -465,33 +390,129 @@ windows-11-vm: 50/50 passing (100%)   <span class="dim"># ground truth</span></p
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">04</span>
-      <h2>What we refuse to do</h2>
+      <h2 data-i18n="s4_h2">What we refuse to do</h2>
     </div>
     <ul class="refuse">
-      <li><span class="x">&#10005;</span><span><b>Decompile anything.</b> Clean-room or nothing. One contaminated PR can poison a decade of work.</span></li>
-      <li><span class="x">&#10005;</span><span><b>Chase the whole Windows desktop.</b> A subset chosen by what people need, not by what screenshots well.</span></li>
-      <li><span class="x">&#10005;</span><span><b>Promise a date.</b> Anyone who gives you one about an operating system is selling something.</span></li>
-      <li><span class="x">&#10005;</span><span><b>Pretend drivers will work.</b> Existing <code>.sys</code> drivers will never load. It is on the front page.</span></li>
-      <li><span class="x">&#10005;</span><span><b>Let the unsafe count rise quietly.</b> A pull request that adds <code>unsafe</code> without saying so fails CI.</span></li>
+      <li><span class="x">&#10005;</span><span><b data-i18n="r1b">Decompile anything.</b> <span data-i18n="r1t">Clean-room or nothing. One contaminated PR can poison a decade of work.</span></span></li>
+      <li><span class="x">&#10005;</span><span><b data-i18n="r2b">Chase the whole Windows desktop.</b> <span data-i18n="r2t">A subset chosen by what people need, not by what screenshots well.</span></span></li>
+      <li><span class="x">&#10005;</span><span><b data-i18n="r3b">Promise a date.</b> <span data-i18n="r3t">Anyone who gives you one about an operating system is selling something.</span></span></li>
+      <li><span class="x">&#10005;</span><span><b data-i18n="r4b">Pretend drivers will work.</b> <span data-i18n="r4t">Existing .sys drivers will never load. It is on the front page.</span></span></li>
+      <li><span class="x">&#10005;</span><span><b data-i18n="r5b">Let the unsafe count rise quietly.</b> <span data-i18n="r5t">A pull request that adds unsafe without saying so fails CI.</span></span></li>
     </ul>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
-    <p class="quote">
-      &ldquo;Ferron is the old word for an ironworker. Not the iron &mdash; the person
-      who works it. This project is named after the labour, because the labour is
-      the scarce thing.&rdquo;
-    </p>
+    <p class="quote" data-i18n="f_quote">Ferron is the old word for an ironworker. Not the iron — the person who works it. This project is named after the labour, because the labour is the scarce thing.</p>
     <div class="links">
-      <a href="https://github.com/gitstq/ferron">GitHub</a>
-      <a href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md">Manifesto</a>
-      <a href="https://github.com/gitstq/ferron/blob/main/CONTRIBUTING.md">Contribute</a>
-      <a href="https://github.com/gitstq/ferron/blob/main/LICENSE">MIT</a>
+      <a href="https://github.com/gitstq/ferron" data-i18n="f_github">GitHub</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/MANIFESTO.md" data-i18n="f_manifesto">Manifesto</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/CONTRIBUTING.md" data-i18n="f_contribute">Contribute</a>
+      <a href="https://github.com/gitstq/ferron/blob/main/LICENSE" data-i18n="f_license">MIT</a>
     </div>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DICT = window.FERRON_I18N || {};
+  var SUPPORTED = Object.keys(DICT);
+  var RTL = ["ar", "he", "fa", "ur"];
+  var STORE = "ferron.lang";
+  var fallback = DICT.en || {};
+
+  /* Resolve a BCP 47 tag to one we ship.
+     Exact match first, then Chinese script/region, then primary subtag. */
+  function resolve(tag) {
+    if (!tag) return null;
+    var t = String(tag).toLowerCase();
+
+    for (var i = 0; i < SUPPORTED.length; i++) {
+      if (SUPPORTED[i].toLowerCase() === t) return SUPPORTED[i];
+    }
+
+    if (t.indexOf("zh") === 0) {
+      return /hant|tw|hk|mo/.test(t) ? "zh-TW" : "zh-CN";
+    }
+
+    var primary = t.split("-")[0];
+    for (var j = 0; j < SUPPORTED.length; j++) {
+      if (SUPPORTED[j].toLowerCase().split("-")[0] === primary) return SUPPORTED[j];
+    }
+    return null;
+  }
+
+  /* Priority: ?lang= > remembered choice > browser preferences > English. */
+  function detect() {
+    var fromQuery = resolve(new URLSearchParams(window.location.search).get("lang"));
+    if (fromQuery) return fromQuery;
+
+    var stored = null;
+    try { stored = window.localStorage.getItem(STORE); } catch (e) { /* private mode */ }
+    var fromStore = resolve(stored);
+    if (fromStore) return fromStore;
+
+    var list = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage];
+    for (var i = 0; i < list.length; i++) {
+      var hit = resolve(list[i]);
+      if (hit) return hit;
+    }
+    return "en";
+  }
+
+  function apply(lang) {
+    var d = DICT[lang] || fallback;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = RTL.indexOf(lang.split("-")[0]) >= 0 ? "rtl" : "ltr";
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      var value = d[key] !== undefined ? d[key] : fallback[key];
+      if (value !== undefined) nodes[i].textContent = value;
+    }
+
+    var html = document.querySelectorAll("[data-i18n-html]");
+    for (var k = 0; k < html.length; k++) {
+      var hkey = html[k].getAttribute("data-i18n-html");
+      var hvalue = d[hkey] !== undefined ? d[hkey] : fallback[hkey];
+      if (hvalue !== undefined) html[k].innerHTML = hvalue;
+    }
+
+    var select = document.getElementById("lang");
+    if (select && select.value !== lang) select.value = lang;
+  }
+
+  var current = detect();
+  apply(current);
+
+  var select = document.getElementById("lang");
+  if (select) {
+    select.addEventListener("change", function () {
+      var next = resolve(select.value) || "en";
+      apply(next);
+      try { window.localStorage.setItem(STORE, next); } catch (e) { /* ignore */ }
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState({}, "", url);
+      current = next;
+    });
+  }
+
+  /* If the browser language changes in another tab, follow it — unless the
+     visitor has made an explicit choice, which detect() already honours. */
+  window.addEventListener("languagechange", function () {
+    var next = detect();
+    if (next !== current) { apply(next); current = next; }
+  });
+})();
+</script>
 </body>
 </html>
